@@ -6,6 +6,7 @@
   den.default.homeManager.home.stateVersion = "25.11";
   den.default.homeManager.nixpkgs.overlays = [ inputs.nur.overlays.default ];
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
+  den.schema.host.includes = [ den.batteries.user-aspects ];
   den.default.nixos.nix.settings = {
     sandbox = "relaxed";
     experimental-features = [ "nix-command" "flakes" ];
