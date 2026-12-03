@@ -10,6 +10,8 @@
         typst
         tinymist
         math-preview
+        mermaid-cli
+        mathjax-node-cli
         hunspell
         hunspellDicts.en_US-large
         libreoffice-stable
