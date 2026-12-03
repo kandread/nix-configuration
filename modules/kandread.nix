@@ -35,7 +35,6 @@
       den.aspects.kwm
       den.aspects.dwl
       den.aspects.niri
-      den.aspects.eww
       den.aspects.direnv
       den.aspects.tmux
       den.aspects.syncthing

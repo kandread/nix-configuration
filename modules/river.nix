@@ -4,23 +4,16 @@
 
     nixos = { pkgs, ... }:
       let
-        # River, kwm, kwim and argen don't build with zig 0.17 yet (build.zig
-        # uses b.build_root, removed in 0.17), so they get zig 0.16. Scoped to
-        # the river-next module rather than a global overlay, so other zig
-        # packages from nixpkgs stay cached.
-        zig16 = pkgs: pkgs.extend (final: prev: { zig = prev.zig_0_16; });
         river-next-module = { config, lib, pkgs, ... }:
-          import "${inputs.river-next}/river-module.nix" { inherit config lib; pkgs = zig16 pkgs; };
+          import "${inputs.river-next}/river-module.nix" { inherit config lib pkgs; };
 
         # kwm with a `.bar.tags.hide_vacant` option (patch in kwm/), which
         # upstream lacks: only focused or occupied tags are drawn.
-        kwm = (pkgs.callPackage "${inputs.river-next}/window-managers/kwm/package.nix" {
-          zig = pkgs.zig_0_16;
-        }).overrideAttrs (old: {
+        kwm = (pkgs.callPackage "${inputs.river-next}/window-managers/kwm/package.nix" { }).overrideAttrs (old: {
           patches = (old.patches or [ ]) ++ [ ./kwm/hide-vacant.patch ];
         });
 
-        argen = pkgs.callPackage "${inputs.river-next}/window-managers/argen/package.nix" { zig = pkgs.zig_0_16; };
+        argen = pkgs.callPackage "${inputs.river-next}/window-managers/argen/package.nix" { };
 
         # nixpkgs' ironbar 0.19.1 sets LIBGIT2_NO_VENDOR but doesn't list
         # libgit2 as an input, so libgit2-sys fails to find it.
