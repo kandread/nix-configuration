@@ -110,7 +110,10 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+T hotkey-overlay-title="Open a Terminal" { spawn "foot"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+P hotkey-overlay-title="Run an Application: bemenu" { spawn "@launcher@"; }
+    Mod+G hotkey-overlay-title="Go to or Create Workspace" { spawn "@workspaceMenu@" "go"; }
+    Mod+Shift+G hotkey-overlay-title="Move Column to Named Workspace" { spawn "@workspaceMenu@" "move"; }
+    Mod+Shift+N hotkey-overlay-title="Rename Workspace" { spawn "@workspaceMenu@" "rename"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "swaylock --indicator --clock --effect-blur 10x5 --screenshots"; }
 
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }

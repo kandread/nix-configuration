@@ -4,14 +4,31 @@
     nixos = { ... }: {
       programs.niri.enable = true;
     };
-    homeManager = { lib, config, ... }:
+    homeManager = { pkgs, lib, config, ... }:
+    let
+      inherit (import ./_bemenu.nix { inherit pkgs lib; }) launcher menu;
+
+      # Named workspaces on Mod+G, Mod+Shift+G and Mod+Shift+N.
+      workspaceMenu = pkgs.writeShellApplication {
+        name = "niri-workspace-menu";
+        runtimeInputs = [ pkgs.jq pkgs.libnotify ];
+        runtimeEnv.BEMENU_MENU = "${menu}";
+        text = builtins.readFile ./niri/workspace-menu.sh;
+      };
+    in
     {
       # niri's default-config.kdl, spelled out in niri/config.kdl (minus its
       # `spawn-at-startup "waybar"` line, which is spelled out below with niri's
-      # own waybar config, and with comments stripped). Volume steps are 1% instead of 10%.
+      # own waybar config, and with comments stripped). Volume steps are 1% instead of 10%, and the
+      # launcher is bemenu (_bemenu.nix) on Mod+P instead of fuzzel on Mod+D;
+      # `@launcher@` in the file is replaced with its path, and
+      # `@workspaceMenu@` with the named-workspace script (niri/workspace-menu.sh).
       # Same position the module uses for its own default-config include.
       wayland.windowManager.niri.extraConfig =
-        lib.mkOrder 501 (builtins.readFile ./niri/config.kdl);
+        lib.mkOrder 501 (builtins.replaceStrings
+          [ "@launcher@" "@workspaceMenu@" ]
+          [ "${launcher}" (lib.getExe workspaceMenu) ]
+          (builtins.readFile ./niri/config.kdl));
 
       wayland.windowManager.niri = {
         enable = true;

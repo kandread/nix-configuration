@@ -103,6 +103,9 @@
           removeAttrs mainBar [ "sway/workspaces" "sway/mode" ] // {
             modules-left = [ "niri/workspaces" "niri/window" ];
             modules-right = [ "niri/language" ] ++ mainBar.modules-right;
+            # Number, then the name if it has one ({name} is empty otherwise,
+            # where the default {value} would repeat the number).
+            "niri/workspaces".format = "{index} {name}";
             "niri/language".format = " {short}";
             "niri/window".max-length = 80;
           }
