@@ -4,11 +4,11 @@
     nixos = { ... }: {
       programs.niri.enable = true;
     };
-    homeManager = { lib, ... }:
+    homeManager = { lib, config, ... }:
     {
       # niri's default-config.kdl, spelled out in niri/config.kdl (minus its
-      # `spawn-at-startup "waybar"` line, since eww is the bar here, and with
-      # comments stripped). Volume steps are 1% instead of 10%.
+      # `spawn-at-startup "waybar"` line, which is spelled out below with niri's
+      # own waybar config, and with comments stripped). Volume steps are 1% instead of 10%.
       # Same position the module uses for its own default-config include.
       wayland.windowManager.niri.extraConfig =
         lib.mkOrder 501 (builtins.readFile ./niri/config.kdl);
@@ -40,9 +40,13 @@
               ];
             }
             {
-              # eww's own bar (modules/eww.nix) — niri-only, the way waybar
-              # is sway-only via sway.nix's startup command.
-              spawn-at-startup._args = [ "eww" "open" "bar" ];
+              # waybar with the niri config written by the waybar aspect
+              # (waybar.nix): niri/workspaces, niri/window and niri/language.
+              spawn-at-startup._args = [
+                "waybar"
+                "-c"
+                "${config.xdg.configHome}/waybar/niri.json"
+              ];
             }
           ];
         };

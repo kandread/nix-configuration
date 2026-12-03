@@ -96,6 +96,18 @@
           }
         );
 
+        # niri gets its own config file too, started from niri's
+        # spawn-at-startup (niri.nix): niri's workspaces, focused window title
+        # and keyboard layout (niri IPC) in place of the sway modules.
+        xdg.configFile."waybar/niri.json".text = builtins.toJSON (
+          removeAttrs mainBar [ "sway/workspaces" "sway/mode" ] // {
+            modules-left = [ "niri/workspaces" "niri/window" ];
+            modules-right = [ "niri/language" ] ++ mainBar.modules-right;
+            "niri/language".format = " {short}";
+            "niri/window".max-length = 80;
+          }
+        );
+
         programs.waybar = {
           enable = true;
 
