@@ -30,6 +30,9 @@
 	};
 	settings = {
 	  "webgl.prompt" = false;
+	  # resistFingerprinting reports UTC (shown as Iceland) to sites;
+	  # exempt these so scheduling tools see the real timezone.
+	  "privacy.resistFingerprinting.exemptedDomains" = "*.when2meet.com,when2meet.com";
 	};
 	# LibreWolf clears cookies on shutdown. Origins listed here get a
 	# permanent "allow" cookie permission, which is exempt from that
