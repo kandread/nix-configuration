@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   den.aspects.utilities = {
     homeManager = { pkgs, ... }: {
@@ -17,6 +17,9 @@
         rsync
         wget
         vim
+      ] ++ lib.optionals pkgs.stdenv.isLinux [
+        # GTK pinentry and laptop-backlight control: no darwin equivalent
+        # needed (gpg.nix wires up pinentry_mac there instead).
         pinentry-gnome3
         brightnessctl
       ];
