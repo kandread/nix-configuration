@@ -3,6 +3,7 @@
   den.default.nixos.system.stateVersion = "25.11";
   den.default.nixos.nixpkgs.overlays = [ inputs.nur.overlays.default ];
   den.default.nixos.home-manager.backupFileExtension = "hm-bak";
+  den.default.darwin.home-manager.backupFileExtension = "hm-bak";
   den.default.homeManager.home.stateVersion = "25.11";
   den.default.homeManager.nixpkgs.overlays = [ inputs.nur.overlays.default ];
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
