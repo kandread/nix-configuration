@@ -13,6 +13,18 @@
       # Used for backwards compatibility, read the changelog before changing.
       # $ darwin-rebuild changelog
       system.stateVersion = 7;
+
+      # GUI apps that are slow/impractical to build from source via nixpkgs
+      # on darwin (no cached binary) go through Homebrew instead. No
+      # onActivation.cleanup: this machine already has casks/formulae
+      # installed outside this config, and cleanup would uninstall/zap
+      # anything not declared here.
+      homebrew = {
+        enable = true;
+        casks = [
+          "zotero"
+        ];
+      };
     };
   };
 }

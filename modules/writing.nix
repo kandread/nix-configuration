@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   den.aspects.writing = {
     homeManager = { pkgs, ... }: {
@@ -14,7 +14,8 @@
         mathjax-node-cli
         hunspell
         hunspellDicts.en_US-large
-        libreoffice-stable
+      ] ++ lib.optionals pkgs.stdenv.isLinux [
+        libreoffice-stable # no darwin build in nixpkgs
       ];
     };
   };

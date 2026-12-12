@@ -1,7 +1,18 @@
 { ... }:
 {
   den.aspects.email = {
-    homeManager = { pkgs, config, ... }: {
+    homeManager = { pkgs, config, ... }:
+    let
+      # notmuch-mailmover's test suite writes a default config file, which
+      # fails under macOS's stricter build sandbox (read-only filesystem).
+      # The package itself works fine; just skip its checks on darwin.
+      notmuch-mailmover =
+        if pkgs.stdenv.isDarwin then
+          pkgs.notmuch-mailmover.overrideAttrs (_: { doCheck = false; })
+        else
+          pkgs.notmuch-mailmover;
+    in
+    {
       sops.secrets.umass = { };
       programs = {
         mbsync.enable = true;
@@ -21,7 +32,7 @@
           };
           hooks = {
             # Move files to the IMAP folder matching their tags before indexing
-            preNew = "${pkgs.notmuch-mailmover}/bin/notmuch-mailmover";
+            preNew = "${notmuch-mailmover}/bin/notmuch-mailmover";
             # Keep tags in sync with the folder each message lives in
             postNew = ''
               notmuch tag --batch <<'EOF'

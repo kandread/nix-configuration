@@ -11,21 +11,14 @@
       isDarwin = host.class == "darwin";
       linuxOnly = [
         den.aspects.emacs
-        den.aspects.email
         den.aspects.davmail
-        den.aspects.writing
         den.aspects.comms
         den.aspects.foot
-        den.aspects.calendar
-        den.aspects.llm
-        den.aspects.pdf
-        den.aspects.media
         den.aspects.gimp
         den.aspects.firefox
         den.aspects.librewolf
         den.aspects.qutebrowser
         den.aspects.chromium
-        den.aspects.science
         den.aspects.theming
         den.aspects.wayland
         den.aspects.desktop
@@ -39,6 +32,7 @@
     in
     {
       includes = [
+        den.batteries.primary-user
         den.aspects.git
         den.aspects.ssh
         den.aspects.fish
@@ -50,6 +44,13 @@
         den.aspects.utilities
         den.aspects.kitty
         den.aspects.alacritty
+        den.aspects.writing
+        den.aspects.pdf
+        den.aspects.media
+        den.aspects.science
+        den.aspects.email
+        den.aspects.calendar
+        den.aspects.llm
       ] ++ lib.optionals (!isDarwin) linuxOnly;
 
       user =
