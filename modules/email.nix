@@ -7,7 +7,7 @@
       # fails under macOS's stricter build sandbox (read-only filesystem).
       # The package itself works fine; just skip its checks on darwin.
       notmuch-mailmover =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           pkgs.notmuch-mailmover.overrideAttrs (_: { doCheck = false; })
         else
           pkgs.notmuch-mailmover;

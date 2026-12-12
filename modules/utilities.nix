@@ -17,7 +17,7 @@
         rsync
         wget
         vim
-      ] ++ lib.optionals pkgs.stdenv.isLinux [
+      ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         # GTK pinentry and laptop-backlight control: no darwin equivalent
         # needed (gpg.nix wires up pinentry_mac there instead).
         pinentry-gnome3

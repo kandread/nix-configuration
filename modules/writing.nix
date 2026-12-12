@@ -14,7 +14,7 @@
         mathjax-node-cli
         hunspell
         hunspellDicts.en_US-large
-      ] ++ lib.optionals pkgs.stdenv.isLinux [
+      ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         libreoffice-stable # no darwin build in nixpkgs
       ];
     };
