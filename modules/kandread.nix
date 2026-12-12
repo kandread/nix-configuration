@@ -15,7 +15,6 @@
         den.aspects.comms
         den.aspects.foot
         den.aspects.gimp
-        den.aspects.firefox
         den.aspects.librewolf
         den.aspects.qutebrowser
         den.aspects.chromium
@@ -51,6 +50,7 @@
         den.aspects.email
         den.aspects.calendar
         den.aspects.llm
+        den.aspects.firefox
       ] ++ lib.optionals (!isDarwin) linuxOnly;
 
       user =
