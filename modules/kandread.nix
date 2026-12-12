@@ -24,7 +24,6 @@
         den.aspects.pdf
         den.aspects.media
         den.aspects.gimp
-        den.aspects.gpg
         den.aspects.firefox
         den.aspects.librewolf
         den.aspects.qutebrowser
@@ -50,6 +49,7 @@
         den.aspects.tmux
         den.aspects.syncthing
         den.aspects.devel
+        den.aspects.gpg
       ] ++ lib.optionals (!isDarwin) linuxOnly;
 
       user =
