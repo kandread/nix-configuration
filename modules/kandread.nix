@@ -15,8 +15,6 @@
         den.aspects.davmail
         den.aspects.writing
         den.aspects.comms
-        den.aspects.kitty
-        den.aspects.alacritty
         den.aspects.foot
         den.aspects.calendar
         den.aspects.llm
@@ -50,6 +48,8 @@
         den.aspects.devel
         den.aspects.gpg
         den.aspects.utilities
+        den.aspects.kitty
+        den.aspects.alacritty
       ] ++ lib.optionals (!isDarwin) linuxOnly;
 
       user =
