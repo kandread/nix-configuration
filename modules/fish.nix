@@ -1,7 +1,11 @@
 { ... }:
 {
   den.aspects.fish = {
-    nixos = { ... }: {
+    # `os` forwards to both nixos and darwin: on darwin this is what writes
+    # /etc/fish/config.fish, which sources the base Nix PATH setup (the
+    # fish equivalent of /etc/zshenv) — without it, `nix` et al. aren't
+    # found in a fresh fish shell.
+    os = { ... }: {
       programs.fish.enable = true;
     };
 
