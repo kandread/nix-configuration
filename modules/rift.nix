@@ -96,6 +96,7 @@
           "Meta + Ctrl + 2" = { set_workspace_layout = { mode = "bsp"; }; };
           "Meta + Ctrl + 3" = { set_workspace_layout = { mode = "master_stack"; }; };
           "Meta + Ctrl + 4" = { set_workspace_layout = { mode = "scrolling"; }; };
+          "Meta + Ctrl + 5" = { set_workspace_layout = { mode = "stack"; }; };
         };
       };
     in
