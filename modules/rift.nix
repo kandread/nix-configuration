@@ -18,7 +18,7 @@
     let
       toml = pkgs.formats.toml { };
       riftWm = pkgs.rift-wm;
-      terminal = "${config.programs.kitty.package}/bin/kitty";
+      terminal = "${config.programs.alacritty.package}/bin/alacritty";
 
       settings = {
         settings = {
