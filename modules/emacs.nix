@@ -8,7 +8,11 @@
       nixpkgs.overlays = [ inputs.emacs-overlay.overlays.default ];
       programs.emacs = {
         enable = true;
-        package = pkgs.emacs-unstable-pgtk;
+        # pgtk (pure-GTK, Linux-only) and emacs-unstable (built from the
+        # Emacs git mirror, no binary cache) both compile from source on
+        # darwin; the plain nixpkgs release has a cached aarch64-darwin
+        # build with the native Cocoa GUI.
+        package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.emacs else pkgs.emacs-unstable-pgtk;
         extraPackages = epkgs: [
           epkgs.pdf-tools
           epkgs.jinx

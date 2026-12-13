@@ -10,9 +10,7 @@
     let
       isDarwin = host.class == "darwin";
       linuxOnly = [
-        den.aspects.emacs
         den.aspects.davmail
-        den.aspects.comms
         den.aspects.foot
         den.aspects.gimp
         den.aspects.chromium
@@ -51,6 +49,8 @@
         den.aspects.firefox
         den.aspects.librewolf
         den.aspects.qutebrowser
+        den.aspects.emacs
+        den.aspects.comms
       ] ++ lib.optionals (!isDarwin) linuxOnly;
 
       user =
