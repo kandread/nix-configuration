@@ -23,6 +23,7 @@
         enable = true;
         casks = [
           "zotero"
+          "davmail-app"
         ];
       };
     };

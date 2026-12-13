@@ -51,7 +51,8 @@
         den.aspects.qutebrowser
         den.aspects.emacs
         den.aspects.comms
-      ] ++ lib.optionals (!isDarwin) linuxOnly;
+      ] ++ lib.optionals (!isDarwin) linuxOnly
+        ++ lib.optionals isDarwin [ den.aspects.rift ];
 
       user =
         { ... }:
