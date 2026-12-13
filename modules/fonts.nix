@@ -1,7 +1,10 @@
 { ... }:
 {
   den.aspects.fonts = {
-    nixos = { pkgs, ... }: {
+    # `os` forwards to both nixos and darwin: nix-darwin has the same
+    # fonts.packages option, it just installs into /Library/Fonts/Nix
+    # Fonts instead of the fontconfig dirs.
+    os = { pkgs, ... }: {
  nixpkgs.config = {
         joypixels.acceptLicense = true;
       };
