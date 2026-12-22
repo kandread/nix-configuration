@@ -12,7 +12,11 @@
         llm-agents.opencode
         opencode-claude-auth
         llm-agents.pi
+llm-agents.codex
+llm-agents.codex-acp
+tuios
         llm-agents.herdr
+        llm-agents.herdr-core
       ];
     };
   };

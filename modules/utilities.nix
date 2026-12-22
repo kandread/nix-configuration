@@ -16,6 +16,8 @@
         btop
         rsync
         wget
+bubblewrap
+socat
         vim
       ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         # GTK pinentry and laptop-backlight control: no darwin equivalent
